@@ -1,0 +1,4 @@
+12/10/26
+I am Go as the langauge to implement this problem since It's such a popular langauge for Distrubuted Systems (what I'm intreststed in)
+The data structure is going to be a undirected graph, with each node being a country. 
+For now I will be focusing on 1 continent (the Americas), but if I have time I will implement continent to continent travel
