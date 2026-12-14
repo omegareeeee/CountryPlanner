@@ -13,4 +13,6 @@ TODO: algorithm should handle cases where either country doesn't exist
 Should this be done inside bfs, or have another function for this function?
     makes sense to have it in another function for usablity 
 
+The main.py should only handle the front end part of the code (inputs and outputs for users)
+
 
