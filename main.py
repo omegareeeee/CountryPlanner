@@ -13,48 +13,44 @@ BORDERS = ( ("USA", "CAN"),
                     ("CRI", "PAN"))
 
 def get_country(country):
+    while True:
         input_country = input()
 
-        if input_country == "quit":
+        #cleans input, to allow user to input data case insensitive
+        input_country = input_country.upper()
+        input_country = input_country.strip()
+
+        if input_country == "QUIT":
             return -1
+
+        #should restart the loop, since we want to re-prompt
         if not country.contains_country(input_country):
             print("Not a valid country, Try Again (see reference doc for input format)")
-            return None
+            continue
         
-        return input_country
+        break
+
+    return input_country
 
 def main():
     country = countryGraph()
     country.build_graph_from_border(BORDERS)
 
     while True:
+        #gets the input for the country to start at
+        print("Starting Country: ", end="")
+        start_country = get_country(country)
+        if start_country == -1:
+            print("Shutting Down")
+            return 0
 
-        while True:
-            print("Starting Country: ")
-            res = get_country(country)
-
-            if res == -1:
-                print("Shutting Down")
-                return 0
-
-            if res:
-                start_country = res
-                break
-
-
-        while True:
-            print("Destination Country: ")
-            res = get_country(country)
-
-            if res == -1:
-                print("Shutting Down")
-                return 0
-
-            if res:
-                dest_country = res
-                break
-
-
+        #gets the input for the country to end at
+        print("Destination Country: ")
+        dest_country = get_country(country)
+        if dest_country == -1:
+            print("Shutting Down")
+            return 0
+        
         route = country.bfs(start_country, dest_country)
         if route == None:
             print(f"The Path from {start_country} to {dest_country} does not exist (from the ground)")

@@ -23,11 +23,12 @@ class countryGraph:
         if src == dest:
             return [src]
 
-        queue = deque([src, [src]])
+        queue = deque([(src, [src])])
         prev = {src}
 
         while queue:
             cur, route = queue.popleft()
+            print(queue.popleft)
 
             for country in self.adj.get(cur, []):
                 if country == dest:
