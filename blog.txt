@@ -5,3 +5,5 @@ For now I will be focusing on 1 continent (the Americas), but if I have time I w
 
 12/14/26
 Nevermind, I don't got time to deal with syntax issue, will work with good ole reliable Python
+
+since country borders are rarley change, I will just hardcode the borders
