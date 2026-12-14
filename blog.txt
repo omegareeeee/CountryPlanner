@@ -24,3 +24,16 @@ Why am I getting an error for USA -> MEX???
     ^^^^^^^^^^
 ValueError: too many values to unpack (expected 2)
 
+    Reason for error above:
+        the inital value for a dequeue methods needs to be inside a loop other wise it's going to iterate over the value (instead of adding it as a whole)
+    
+        Fix inside graph.py on line 26
+        incorrect: queue = deque((src, [src])) is incorrect 
+        correct: queue = deque([(src, [src])])
+        
+        example: deque((USA, [USA])) -> [USA, [USA]]
+                 deque([(USA, [USA])]) -> [(USA, [USA]) , ..., ...]
+                    note: the correct implementationg has the country and route inside a tuple instead of each seperated
+
+
+
