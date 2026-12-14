@@ -17,3 +17,10 @@ The main.py should only handle the front end part of the code (inputs and output
 
 The logic for getting a valid country from the user is the same and repeated, contemplating extracting it and making a standalone method
 
+Why am I getting an error for USA -> MEX???
+
+  File "/Users/tsith/school/csci4041/CountryPlanner/graph.py", line 30, in bfs
+    cur, route = queue.popleft()
+    ^^^^^^^^^^
+ValueError: too many values to unpack (expected 2)
+
