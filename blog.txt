@@ -15,4 +15,5 @@ Should this be done inside bfs, or have another function for this function?
 
 The main.py should only handle the front end part of the code (inputs and outputs for users)
 
+The logic for getting a valid country from the user is the same and repeated, contemplating extracting it and making a standalone method
 
