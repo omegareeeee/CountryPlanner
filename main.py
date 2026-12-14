@@ -1,16 +1,45 @@
 
 from graph import countryGraph
 #Hard coded borders, since country borders don't change all that much
-BORDERS = ( ("USA", "CAN"),
-                    ("USA", "MEX"),
-                    ("MEX", "BLZ"),
-                    ("MEX", "GTM"),
-                    ("GTM", "BLZ"),
-                    ("GTM", "SLV"),
-                    ("GTM", "HND"),
-                    ("HND", "NIC"),
-                    ("NIC", "CRI"),
-                    ("CRI", "PAN"))
+BORDERS = (
+    ("USA", "CAN"),
+    ("USA", "MEX"),
+    ("MEX", "BLZ"),
+    ("MEX", "GTM"),
+    ("GTM", "BLZ"),
+    ("GTM", "SLV"),
+    ("GTM", "HND"),
+    ("SLV", "HND"),
+    ("HND", "NIC"),
+    ("NIC", "CRI"),
+    ("CRI", "PAN"),
+    ("PAN", "COL"),
+    ("COL", "VEN"),
+    ("COL", "ECU"),
+    ("COL", "PER"),
+    ("COL", "BRA"),
+    ("VEN", "BRA"),
+    ("VEN", "GUY"),
+    ("GUY", "BRA"),
+    ("GUY", "SUR"),
+    ("SUR", "BRA"),
+    ("SUR", "GUF"),
+    ("GUF", "BRA"),
+    ("ECU", "PER"),
+    ("PER", "BRA"),
+    ("PER", "BOL"),
+    ("PER", "CHL"),
+    ("BOL", "BRA"),
+    ("BOL", "CHL"),
+    ("BOL", "PRY"),
+    ("BOL", "ARG"),
+    ("PRY", "BRA"),
+    ("PRY", "ARG"),
+    ("ARG", "CHL"),
+    ("ARG", "BRA"),
+    ("ARG", "URY"),
+    ("URY", "BRA"),
+)
 
 def get_country(country):
     while True:
@@ -27,7 +56,7 @@ def get_country(country):
         if not country.contains_country(input_country):
             print("Not a valid country, Try Again (see reference doc for input format)")
             continue
-        
+
         break
 
     return input_country
@@ -45,7 +74,7 @@ def main():
             return 0
 
         #gets the input for the country to end at
-        print("Destination Country: ")
+        print("Destination Country: ", end="")
         dest_country = get_country(country)
         if dest_country == -1:
             print("Shutting Down")
