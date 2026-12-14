@@ -8,3 +8,9 @@ Nevermind, I don't got time to deal with syntax issue, will work with good ole r
 
 since country borders are rarley change, I will just hardcode the borders
 BFS is the algorithm I am going to use, since it ensures that the route returned will contain the shortest path to the dest
+
+TODO: algorithm should handle cases where either country doesn't exist
+Should this be done inside bfs, or have another function for this function?
+    makes sense to have it in another function for usablity 
+
+
