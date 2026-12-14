@@ -58,3 +58,14 @@ TODO: clean the input
         input_country = input_country.upper()
         input_country = input_country.strip()
 
+I think I am done
+
+Feature to add
+    whole (or most) country in the Americas
+
+forgot to mention that the input from a country should be in ISO 3166 alpha-3 (standard 3 letter country code)
+
+YAYYYYY another logic error!!!!
+input: USA, ARG
+intended output: ['USA', 'MEX', 'GTM', 'HND', 'NIC', 'CRI', 'COL', 'PAN', 'BRA', 'ARG']
+actual: ['USA', 'MEX', 'GTM', 'HND', 'NIC', 'CRI', 'PAN', 'COL', 'BRA', 'ARG']
