@@ -41,9 +41,20 @@ How the hell did i extract a method only for it to contain the same line of code
     oh the while loop should be inside the get_country method...
     but now theres an issue where an incorrect input is returned, so we have a LOGIC error 
         why: the if statment to check if it's a valid country only printed
-        intended behavor: go back and ask again
-        actual behavor: returned
+        intended behavior: go back and ask again
+        actual behavior: returned
         solution: add a continue if it's incorrect
 
+TODO: fix the new line when getting an input
+intended behavior: the prompt and user input should be on the same line
+actual: the prompt and user input are on a new line
 
+my iniution says it's something with the fact that input() and print are seperated
+
+solution: the print() has a "\n" at the end, and adding end="" removes it
+
+TODO: clean the input
+    done by line:
+        input_country = input_country.upper()
+        input_country = input_country.strip()
 
