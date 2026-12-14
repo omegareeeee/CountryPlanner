@@ -28,8 +28,6 @@ class countryGraph:
 
         while queue:
             cur, route = queue.popleft()
-            print(queue.popleft)
-
             for country in self.adj.get(cur, []):
                 if country == dest:
                     return route + [country]
