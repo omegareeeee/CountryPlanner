@@ -35,5 +35,15 @@ ValueError: too many values to unpack (expected 2)
                  deque([(USA, [USA])]) -> [(USA, [USA]) , ..., ...]
                     note: the correct implementationg has the country and route inside a tuple instead of each seperated
 
+TODO: add a quit feature
+
+How the hell did i extract a method only for it to contain the same line of code in thee while loop??
+    oh the while loop should be inside the get_country method...
+    but now theres an issue where an incorrect input is returned, so we have a LOGIC error 
+        why: the if statment to check if it's a valid country only printed
+        intended behavor: go back and ask again
+        actual behavor: returned
+        solution: add a continue if it's incorrect
+
 
 
