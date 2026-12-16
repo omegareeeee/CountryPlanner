@@ -13,4 +13,59 @@ TODO: algorithm should handle cases where either country doesn't exist
 Should this be done inside bfs, or have another function for this function?
     makes sense to have it in another function for usablity 
 
+The main.py should only handle the front end part of the code (inputs and outputs for users)
 
+The logic for getting a valid country from the user is the same and repeated, contemplating extracting it and making a standalone method
+
+Why am I getting an error for USA -> MEX???
+
+  File "/Users/tsith/school/csci4041/CountryPlanner/graph.py", line 30, in bfs
+    cur, route = queue.popleft()
+    ^^^^^^^^^^
+ValueError: too many values to unpack (expected 2)
+
+    Reason for error above:
+        the inital value for a dequeue methods needs to be inside a loop other wise it's going to iterate over the value (instead of adding it as a whole)
+    
+        Fix inside graph.py on line 26
+        incorrect: queue = deque((src, [src])) is incorrect 
+        correct: queue = deque([(src, [src])])
+        
+        example: deque((USA, [USA])) -> [USA, [USA]]
+                 deque([(USA, [USA])]) -> [(USA, [USA]) , ..., ...]
+                    note: the correct implementationg has the country and route inside a tuple instead of each seperated
+
+TODO: add a quit feature
+
+How the hell did i extract a method only for it to contain the same line of code in thee while loop??
+    oh the while loop should be inside the get_country method...
+    but now theres an issue where an incorrect input is returned, so we have a LOGIC error 
+        why: the if statment to check if it's a valid country only printed
+        intended behavior: go back and ask again
+        actual behavior: returned
+        solution: add a continue if it's incorrect
+
+TODO: fix the new line when getting an input
+intended behavior: the prompt and user input should be on the same line
+actual: the prompt and user input are on a new line
+
+my iniution says it's something with the fact that input() and print are seperated
+
+solution: the print() has a "\n" at the end, and adding end="" removes it
+
+TODO: clean the input
+    done by line:
+        input_country = input_country.upper()
+        input_country = input_country.strip()
+
+I think I am done
+
+Feature to add
+    whole (or most) country in the Americas
+
+forgot to mention that the input from a country should be in ISO 3166 alpha-3 (standard 3 letter country code)
+
+YAYYYYY another logic error!!!!
+input: USA, ARG
+intended output: ['USA', 'MEX', 'GTM', 'HND', 'NIC', 'CRI', 'COL', 'PAN', 'BRA', 'ARG']
+actual: ['USA', 'MEX', 'GTM', 'HND', 'NIC', 'CRI', 'PAN', 'COL', 'BRA', 'ARG']
