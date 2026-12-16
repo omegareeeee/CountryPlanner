@@ -1,0 +1,41 @@
+CountryPlanner
+
+CountryPlanner is a program where you can find the shortest route from one country to another (currently limit to the Americas)
+Note: shortest in this context would be less border crossings but could naturally add a weight to edge to describe distance
+
+Quick Start (using Python 3):
+    1. python3 main.py
+    2. type a start country
+    3. type a destination country
+
+I used a graph to describe the border relation between countries and BFS.
+
+"What should I type??"
+    Note: inputs are case insensitive 
+    Follow the ISO 3166 alpha-3 standard for a 3 letter country code
+
+    
+List of Available country:
+Argentina ARG
+Belize BLZ
+Bolivia BOL
+Brazil BRA
+Canada CAN
+Chile  CHL
+COlombia COL
+Costa Rico CRI
+Ecuador ECU
+Guatemala GTM
+French Guiana GUF
+Guyana GUY
+Honduras HND
+Mexico MEX
+Nicaragua NIC
+Panama PAN
+Peru PER
+Paraguay PRY
+El Salvador SLV
+Suriname SUR
+Uruguay URY
+United States USA
+Venezuela VEN
